@@ -1,7 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 
 import Storelayout from "../Layout/Storelayout";
-
 import Home from "../pages/Home";
 import Products from "../pages/Products";
 import Carts from "../pages/Carts";
@@ -16,8 +15,13 @@ import Shop from '../pages/Shop'
 import Product from '../pages/Product'
 import ProtectedRoute from "../components/ui/ProtectedRoute";
 import GustOnly from "../components/ui/GustOnly";
+
 import Profile from "../pages/Profile";
 import ForgetPassword from "../pages/ForgetPassword";
+
+import Register from "../pages/Register";
+
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -54,6 +58,10 @@ const router = createBrowserRouter([
       {
         path: "login",
         element: <GustOnly><Login /></GustOnly> ,
+      },
+      {
+        path: "register",
+        element: <GustOnly><Register /></GustOnly> ,
       },
       {
         path: "checkout",

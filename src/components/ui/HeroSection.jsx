@@ -1,26 +1,45 @@
-import { Sparkles } from 'lucide-react'
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
+import SimpleSlider from './MySlider'
+
+import Chairs from '../../assets/chair.png'
+import handfree from '../../assets/handfree.png'
+import electroncs from '../../assets/electronics.png'
+import laptop from '../../assets/laptop.png'
+import smart_watch from '../../assets/smart_watch.png'
 
 const Hero = () => {
     const navigate = useNavigate()
+    const slide = [
+        {
+            h1: 'Modern Furniture',
+            p: 'Transform your living space with modern, stylish, and comfortable furniture designed for every room. Discover premium-quality chairs that combine elegance, durability, and everyday comfort at unbeatable prices.',
+            images: Chairs,
+        },
+        {
+            h1: 'Premium Headphones',
+            p: 'Enjoy immersive sound with our latest wireless headphones. Whether you love music, gaming, or taking calls, experience crystal-clear audio, long-lasting battery life, and exceptional comfort all day long.',
+            images: handfree,
+        },
+        {
+            h1: 'Powerful Laptops',
+            p: 'Find high-performance laptops built for work, study, gaming, and creativity. Explore powerful processors, stunning displays, and reliable performance to keep you productive wherever you are.',
+            images: laptop,
+        },
+        {
+            h1: 'Smart Watches',
+            p: 'Stay connected and take control of your health with advanced smart watches. Track your fitness, monitor your heart rate, receive notifications, and enjoy smart features that fit your lifestyle.',
+            images: smart_watch,
+        },
+        {
+            h1: 'Latest Electronics',
+            p: 'Explore the newest collection of electronic devices featuring cutting-edge technology, premium quality, and incredible value. Shop your favorite gadgets with confidence and enjoy the best deals every day.',
+            images: electroncs,
+        },
+    ];
     return (
-        <div className='container py-2.5 flex flex-col'>
-            <div className='max-w-3xl'>
-                <div className='flex items-center max-sm:justify-center justify-start gap-2.5 opacity-85'>
-                    <Sparkles size={20} className='shrink-0' /> Premium Shopping Experience
-                </div>
-                <div>
-                    <h1 className='text-4xl max-sm:text-center sm:text-5xl md:text-6xl lg:text-7xl font-semibold mt-4'>Shop the future, delivered today</h1>
-                </div>
-                <div className='max-w-lg max-sm:mx-auto mt-4'>
-                    <p className='opacity-75 max-sm:text-base max-sm:text-center'>Discover premium products at unbeatable prices. Fast delivery, easy returns, and exceptional quality.</p>
-                </div>
-                <div className='flex items-center justify-start max-sm:justify-center gap-2.5 mt-5'>
-                    <button onClick={() => navigate('/shop')} className='shadow-md rounded-md cursor-pointer max-sm:px-3 max-sm:py-2 mt-3 max-sm:text-sm font-semibold bg-white text-purple-700 inline-flex px-5 py-2.5 border border-white hover:bg-gray-100 transition-all duration-150'>Shop Now</button>
-                    <button className='shadow-md rounded-md cursor-pointer max-sm:px-3 max-sm:py-2 mt-3 max-sm:text-sm font-semibold inline-flex px-5 py-2.5 border border-white/30 hover:bg-white/15 transition-all duration-150 bg-white/10 backdrop-blur-md'>View Categories</button>
-                </div>
-            </div>
+        <div className='container'>
+            <SimpleSlider data={slide} />
         </div>
     )
 }
