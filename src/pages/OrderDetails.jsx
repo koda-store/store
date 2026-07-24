@@ -72,7 +72,7 @@ function OrderDetails() {
     };
     if (loading) {
         return (
-            <div className="flex justify-center items-center bg-slate-100 h-[70vh] dark:bg-slate-800">
+            <div className="flex justify-center items-center bg-slate-100 h-[70vh] dark:bg-gray-950">
                 <div className="w-10 h-10 border-4 border-gray-300 border-t-blue-600 rounded-full animate-spin"></div>
             </div>
         );
@@ -88,7 +88,7 @@ function OrderDetails() {
 
     return (
 
-        <div className="min-h-screen bg-slate-100 dark:bg-slate-800 ">
+        <div className="min-h-screen bg-slate-100 dark:bg-gray-950 ">
             
             <div className="mx-auto max-w-4xl space-y-4">
                 <h3 >OrderDetails</h3>
@@ -104,7 +104,7 @@ function OrderDetails() {
                 </div>
 
                 {/* order progress */}
-                <div className="bg-white rounded-lg border border-slate-200 p-4 dark:bg-slate-700 dark:border-slate-600">
+                <div className="bg-white rounded-lg border border-slate-200 p-4 dark:bg-slate-900 dark:border-slate-600">
                     <h2 className="text-slate-700 font-semibold mb-4 text-lg dark:text-slate-200 ">
                         Order Progress
                     </h2>
@@ -159,7 +159,7 @@ function OrderDetails() {
 
 
                 {/* order descreption */}
-                <div className="w-full bg-white border border-slate-200 rounded rounded-lg p-6 dark:bg-slate-700 dark:border-slate-600 ">
+                <div className="w-full bg-white border border-slate-200 rounded rounded-lg p-6 dark:bg-slate-900 dark:border-slate-600 ">
                     <p className="flex gap-2 text-slate-800 text-lg font-semibold pb-2 dark:text-slate-200">
                         <span><Package size={18} className="text-indigo-600" /> </span>
                         Items</p>
@@ -181,7 +181,7 @@ function OrderDetails() {
                 {/* shipping&payment */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="bg-white border border-slate-200 rounded rounded-lg p-6 
-                        dark:bg-slate-700 dark:border-slate-600  ">
+                        dark:bg-slate-900 dark:border-slate-600  ">
                         
                         <h4 className="flex gap-2 text-slate-800 font-bold dark:text-slate-200">
                             <span> <MapPin size={18} className="text-indigo-600" /> </span>
@@ -193,7 +193,7 @@ function OrderDetails() {
                     </div>
 
                     <div className="bg-white border border-slate-200 rounded rounded-lg p-6 
-                         dark:bg-slate-700 dark:border-slate-600">
+                         dark:bg-slate-900 dark:border-slate-600">
                         
                         <h4 className="flex gap-2 text-slate-800 font-bold dark:text-slate-200">
                             <span> <CreditCard size={18} className="text-indigo-600" /> </span>
