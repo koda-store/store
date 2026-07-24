@@ -4,8 +4,10 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { Search, Moon, Sun, Heart, ShoppingCart, User, Menu, X } from "lucide-react";
 import { useCart } from "../../context/CartContext";
 import usewishLists from "../../redux/useWishList";
+import { useTheme } from "../../context/ThemeContext";
 
 export default function Navbar() {
+  const { setTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const [wishlistCount, setWishListCount] = useState(0);
   const { itemsCount } = useCart();
@@ -38,7 +40,7 @@ export default function Navbar() {
 
   return (
 
-    <nav className="fixed top-0 left-0 w-full px-4 sm:px-8 py-3 bg-white/95 dark:bg-gray-950 backdrop-blur-sm shadow-sm dark:shadow-black/30 border-b border-gray-100 dark:border-slate-700 z-50 transition-colors duration-300">
+    <nav className="fixed top-0 left-0 w-full px-4 sm:px-8 py-3 bg-white/95 dark:bg-gray-950 backdrop-blur-sm shadow-sm dark:shadow-black/30 border-b border-gray-100 dark:border-slate-700 z-50 transition">
       <div className="w-full flex items-center justify-between">
 
         <div className="flex items-center gap-2 cursor-pointer select-none">
@@ -90,7 +92,10 @@ export default function Navbar() {
             <button className="text-gray-500 cursor-pointer hover:text-blue-600 transition">
               <Search size={19} />
             </button>
-            <button onClick={() => setThemes(prev => prev === 'light' ? 'dark' : 'light')} className="text-gray-500 cursor-pointer hover:text-blue-600 transition">
+            <button onClick={() => {
+              setThemes(prev => prev === 'light' ? 'dark' : 'light')
+              setTheme(prev => prev === 'light' ? 'dark' : 'light')
+            }} className="text-gray-500 cursor-pointer hover:text-blue-600 transition">
               <Moon size={19} />
             </button>
             <button onClick={() => GOTO('/wishlist')} className="relative cursor-pointer text-gray-500 hover:text-red-500 transition">
@@ -154,7 +159,10 @@ export default function Navbar() {
               </button>
 
               <button
-                onClick={() => setThemes(prev => (prev === "light" ? "dark" : "light"))}
+                onClick={() => {
+                  setThemes(prev => prev === 'light' ? 'dark' : 'light')
+                  setTheme(prev => prev === 'light' ? 'dark' : 'light')
+                }}
                 className="p-2 rounded-full text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400 transition-all"
               >
                 {themes === "light" ? <Moon size={19} /> : <Sun size={19} />}

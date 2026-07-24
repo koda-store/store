@@ -12,7 +12,7 @@ const Home = () => {
 
     return (
         <>
-            <section className="max-md:pb-30 max-md:pt-30 pt-20 pb-20 md:min-h-screen bg-[#493fd7] text-white flex items-center">
+            <section className="py-16 flex items-center">
                 <Hero />
             </section>
             <section className="py-16">

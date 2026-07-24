@@ -2,7 +2,6 @@ import { RouterProvider } from "react-router-dom";
 import { Provider } from "react-redux";
 import { Store } from "./redux/store";
 import { CartProvider } from "./context/CartContext";
-
 import router from "./routs/router";
 
 function App() {
