@@ -41,30 +41,43 @@ function Checkout() {
     setLoading(true);
     try {
     
-      await api.post("/orders", {
-        shippingAddress: {
-          fullName: formData.fullName,
-          phone: formData.phone,
-          country: formData.country,
-          city: formData.city,
-          address: formData.address,
-          postalCode: formData.postalCode,
-        },
-        items: items.map(item => ({
-          product: item.product,
-          quantity: item.quantity,
-          price: item.price
-        })),
-        coupon: cart?.coupon?.code || null,
-        orderNotes: formData.orderNotes
-      });
-
+      // await api.post("/orders", {
+      //   shippingAddress: {
+      //     fullName: formData.fullName,
+      //     phone: formData.phone,
+      //     country: formData.country,
+      //     city: formData.city,
+      //     address: formData.address,
+      //     postalCode: formData.postalCode,
+      //   },
+      //   items: items.map(item => ({
+      //     product: item.product,
+      //     quantity: item.quantity,
+      //     price: item.price
+      //   })),
+      //   coupon: cart?.coupon?.code || null,
+      //   orderNotes: formData.orderNotes
+      // });
+await api.post("/orders", {
+  shippingAddress: {
+    fullName: formData.fullName,
+    phone: formData.phone,
+    country: formData.country,
+    city: formData.city,
+    address: formData.address,
+    postalCode: formData.postalCode,
+  },
+  paymentMethod: "cash",
+  customerNote: formData.orderNotes,
+});
       toast.success("Order Placed Successfully!");
       await clearCart();
       navigate("/"); 
       
     } catch (err) {
       console.error("Server is offline, bypassing to local success mode:", err);
+       console.log(err.response?.status);
+  console.log(err.response?.data);
       
       toast.success("Order Placed Successfully! (Local Test)");
       
