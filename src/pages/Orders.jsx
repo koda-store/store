@@ -72,7 +72,7 @@ function Orders() {
                     <h2>Orders</h2>
                     <h3 className="font-bold text-3xl text-slate-800 py-2 dark:text-slate-200">My Orders</h3>
                     {myOrders.map((order) => (
-                        <NavLink to={`/orders/${order._id}`} key={order.id}>
+                        <NavLink to={`/orders/${order._id}`} key={order._id}>
                             <div className="bg-white border border-slate-200 rounded rounded-lg flex justify-between p-4 mb-2 mx-1
                              hover:shadow-lg dark:bg-slate-900 dark:border-slate-600">
                                 <div className="flex  flex-col justify-evenly">
@@ -90,7 +90,8 @@ function Orders() {
                                         {new Date(order.createdAt).toLocaleDateString()}
                                     </div>
                                     <div className="text-slate-400 text-sm font-semibold">
-                                        {order.items.length} item (s)
+                                        {/* {order.items.length} item (s) */}
+                                        {order.items?.length || 0} item(s)
                                     </div>
 
                                 </div>
