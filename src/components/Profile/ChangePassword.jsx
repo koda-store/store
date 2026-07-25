@@ -3,6 +3,9 @@ import { api } from "../../api/axios";
 //icon react
 import { FaLock } from "react-icons/fa";
  import { toast } from "react-toastify";
+//icon eye-password
+import { LuEyeClosed } from "react-icons/lu";
+import { LuEye } from "react-icons/lu";
 
 function ChangePassword(){
 
@@ -13,7 +16,7 @@ function ChangePassword(){
 
   const [otp, setOtp] = useState("");
   const [newPassword, setNewPassword] = useState("");
-
+  const [showPassword, setShowPassword] = useState(false);
 useEffect(() => {
   getUser();}, []);
 
@@ -116,14 +119,21 @@ return(
     value={otp}
      onChange={(e) => setOtp(e.target.value)}
     className="w-full rounded-lg border border-slate-400 px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-blue-400  " />
-
+ <div className="relative">
   <input
-    type="password"
+    type={showPassword ? "text" : "password"}
     placeholder="New Password"
    value={newPassword}
    onChange={(e) => setNewPassword(e.target.value)}
  className="w-full rounded-lg border border-slate-400 px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-blue-400 " />
-
+ <button
+    type="button"
+    onClick={() => setShowPassword(!showPassword)}
+    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-blue-500"
+  >
+    {showPassword ? <LuEye size={18} /> : <LuEyeClosed size={18} />}
+  </button>
+</div>
   <div className="flex gap-3">
   <button
     onClick={handleUpdatePassword}
