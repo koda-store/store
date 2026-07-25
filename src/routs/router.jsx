@@ -15,6 +15,10 @@ import Shop from '../pages/Shop'
 import Product from '../pages/Product'
 import ProtectedRoute from "../components/ui/ProtectedRoute";
 import GustOnly from "../components/ui/GustOnly";
+
+import Profile from "../pages/Profile";
+import ForgetPassword from "../pages/ForgetPassword";
+
 import Register from "../pages/Register";
 
 
@@ -79,6 +83,14 @@ const router = createBrowserRouter([
         path: "wishlist",
         element: <ProtectedRoute><Wishlist /></ProtectedRoute> ,
       },
+      {
+        path: "Profile",
+        element: <ProtectedRoute><Profile /></ProtectedRoute> ,
+      },
+      {
+  path: "forget-password",
+  element: (  <GustOnly> <ForgetPassword /> </GustOnly> )
+    },
       {
         path: "*",
         element: <NotFound />,
