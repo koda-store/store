@@ -5,7 +5,7 @@ import { NavLink } from "react-router-dom";
 function OrderSuccess() {
     return (
 
-        <div className="min-h-[60vh] bg-slate-100 dark:bg-slate-800">OrderSuccess Page
+        <div className="min-h-[60vh] bg-slate-100 dark:bg-gray-950">OrderSuccess Page
             <div className=" flex items-center justify-center px-4 pt-[40px]">
                 {/* <h3>OrderSuccess</h3> */}
                 <div className="flex flex-col text-center space-y-4 ">

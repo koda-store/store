@@ -51,7 +51,7 @@ function Orders() {
     };
     if (loading) {
         return (
-            <div className="flex justify-center items-center bg-slate-100 h-[70vh] dark:bg-slate-800">
+            <div className="flex justify-center items-center bg-slate-100 h-[70vh] dark:bg-gray-950">
                 <div className="w-10 h-10 border-4 border-gray-300 border-t-blue-600 rounded-full animate-spin"></div>
             </div>
         );
@@ -67,14 +67,14 @@ function Orders() {
     return (
 
         <>
-            <div className="bg-slate-100 min-h-[80vh] overflow-scroll dark:bg-slate-800"> 
+            <div className="bg-slate-100 min-h-[80vh]  dark:bg-gray-950 "> 
                 <div className="mx-auto max-w-4xl space-y-4">
                     <h2>Orders</h2>
                     <h3 className="font-bold text-3xl text-slate-800 py-2 dark:text-slate-200">My Orders</h3>
                     {myOrders.map((order) => (
                         <NavLink to={`/orders/${order._id}`} key={order.id}>
                             <div className="bg-white border border-slate-200 rounded rounded-lg flex justify-between p-4 mb-2 mx-1
-                             hover:shadow-lg dark:bg-slate-700 dark:border-slate-600">
+                             hover:shadow-lg dark:bg-slate-900 dark:border-slate-600">
                                 <div className="flex  flex-col justify-evenly">
                                     <div>
                                         <span className="text-slate-800  font-semibold  pr-3 dark:text-slate-200">#{order._id.slice(-6)}</span>
