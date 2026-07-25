@@ -88,9 +88,17 @@ return (
       <h2 className="text-3xl font-bold text-center text-blue-600 dark:text-blue-400 mb-3">
   {step === 1 ? "Forgot Password?" : "Verify Your Email"}
 </h2>
-
-<p className="text-center text-gray-500 max-w-md mb-8 leading-6 dark:text-gray-200 ">
-  {step === 1  ? "Enter your email and we'll send you a reset code." : `We sent a 6-digit code to ${formData.email}`}
+<p className="text-center text-gray-500 max-w-md mb-8 leading-6 dark:text-gray-400">
+  {step === 1 ? (
+    "Enter your email and we'll send you a reset code."
+  ) : (
+    <>
+      We sent a 6-digit code to{" "}
+      <span className="text-gray-800 font-semibold dark:text-gray-200">
+        {formData.email}
+      </span>
+    </>
+  )}
 </p>
     <div className="w-full  max-w-lg rounded-3xl bg-white border border-gray-300 shadow-2xl p-8 md:p-10 dark:bg-slate-800 dark:border-slate-600 ">
 

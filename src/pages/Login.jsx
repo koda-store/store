@@ -2,7 +2,6 @@ import { useState } from "react";
 import { api } from "../api/axios";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-
 function Login() {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
@@ -39,22 +38,19 @@ function Login() {
   }}
 
 return (
-  <div className="w-full min-h-screen bg-slate-100 flex items-center  justify-center p-4 lg:pt-10 dark:bg-slate-900 ">
-    <div className="w-9/12 max-w-7xl border border-gray-200 rounded-3xl shadow-2xl overflow-hidden flex dark:shadow-slate-800 dark:border-slate-600">
-                    {/* left video */}
- <div className="hidden md:w-7/12 sm:block lg:w-5/12 relative  ">
- <video  autoPlay loop muted playsInline
- className="w-full h-full object-cover " >
- <source src="/videos/kodastore.mp4" type="video/mp4" />
- </video>
-
+  <div className="w-full min-h-screen bg-slate-100 flex items-center   justify-center p-4 lg:pt-10 dark:bg-slate-900 ">
+    <div className="w-full md:w-[70%] lg:w-10/12 max-w-6xl  border border-gray-200 rounded-3xl shadow-2xl overflow-hidden flex dark:shadow-slate-800 dark:border-slate-600">
+               
+ <div className="hidden  lg:block lg:w-5/12 relative  ">
+                       {/* image*/}
+<img src="/images/imglogin.png" alt="Login"className="w-full h-full object-cover"/>
                     {/* overllay */}
 <div className="absolute inset-0 bg-black/10"></div>
 </div>
                                            {/* right form */}
-  <div className="lg:w-8/12 md:w-full sm:w-full flex items-center justify-center px-6 lg:px-20 py-12 bg-slate-50 dark:bg-slate-800 ">
+<div className="w-full lg:w-7/12 flex items-center justify-center px-6 lg:px-20 py-12 bg-slate-50 dark:bg-slate-800">
  <div className="w-full max-w-md  mb-20">
-  <h1 className="text-6xl    text-gray-900 text-center dark:text-gray-200"  style={{ fontFamily: "Great Vibes, cursive" }}>
+  <h1 className="text-6xl   text-gray-900 text-center dark:text-gray-200"  style={{ fontFamily: "Great Vibes, cursive" }}>
    Welcome back, </h1>
 <p className="  text-sm text-gray-500 text-center mt-2  text-base dark:text-gray-400 ">
      Please sign in to your account. </p>
