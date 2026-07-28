@@ -2,12 +2,15 @@ import { useState } from "react";
 import { api } from "../api/axios";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import { LuEyeClosed } from "react-icons/lu";
+import { LuEye } from "react-icons/lu";
 function Login() {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     email: "",
     password: "",
   });
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 /////
   function handleChange(e) {
@@ -72,11 +75,25 @@ return (
    <label className="block text-sm font-medium text-gray-600 mb-2 dark:text-gray-300"> Password
  </label>
 {/* //// */}
-   <input type="password" name="password"
-   value={formData.password}
- onChange={handleChange}
- placeholder="Enter your password"
-  className="w-full border border-gray-300 rounded-xl px-4 py-1.5 focus:outline-none focus:ring-1 focus:ring-blue-400 transition dark:border-slate-600" required/>
+   <div className="relative">
+  <input
+    type={showPassword ? "text" : "password"}
+    name="password"
+    value={formData.password}
+    onChange={handleChange}
+    placeholder="Enter your password"
+    className="w-full border border-gray-300 rounded-xl px-4 py-1.5 pr-12 focus:outline-none focus:ring-1 focus:ring-blue-400 transition dark:border-slate-600"
+    required
+  />
+
+  <button
+    type="button"
+    onClick={() => setShowPassword(!showPassword)}
+    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-blue-500"
+  >
+    {showPassword ? <LuEye size={18} /> : <LuEyeClosed size={18} />}
+  </button>
+</div>
  </div>
 {/* /// */}
 <div className="text-right">

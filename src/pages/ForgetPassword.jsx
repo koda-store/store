@@ -4,6 +4,8 @@ import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 import VerifyOtpForm from "../components/ForgetPassword/VerifyOtpForm";
 import { MdOutlineEmail } from "react-icons/md";
+
+
 function ForgetPassword() {
   const navigate = useNavigate();
 
@@ -18,6 +20,7 @@ const [formData, setFormData] = useState({
   email: "",
   newPassword: "",
 });
+
 ///////
   function handleChange(e) {
     setFormData({
@@ -147,7 +150,10 @@ return (
     loading={loading}
     timer={timer}
     sendOtp={sendOtp}
-    navigate={navigate}/>)}
+    navigate={navigate}
+    />)
+    }
+   
 </div>
       </div>
       </div>

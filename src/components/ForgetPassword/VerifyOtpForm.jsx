@@ -1,7 +1,12 @@
+import { useState } from "react";
+import { LuEye, LuEyeClosed } from "react-icons/lu";
+
 function VerifyOtpForm({
   otp,  setOtp, inputRefs, formData, handleChange, resetPassword,loading,  timer,sendOtp, navigate,
-}) 
-{  return (
+}
+) ///showPassword
+{const [showPassword, setShowPassword] = useState(false);
+   return (
     <form onSubmit={resetPassword} className="space-y-4">
       <div>
         <div className="flex justify-center gap-3">
@@ -34,12 +39,21 @@ onKeyDown={(e) => { if (e.key === "Backspace" &&!otp[index] && index > 0) {
       <div>
  <label className="block text-sm font-medium text-gray-700 mb-2 dark:text-gray-300">
      New Password </label>
-
- <input type="password" name="newPassword"
+ <div className="relative">
+ <input type={showPassword ? "text" : "password"}
+  name="newPassword"
    placeholder="Enter new password"
   value={formData.newPassword}
    onChange={handleChange}
  className="w-full border  border-gray-300 rounded-lg px-4 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500" required />
+      <button
+         type="button"
+         onClick={() => setShowPassword(!showPassword)}
+         className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-blue-500"
+       >
+         {showPassword ? <LuEye size={18} /> : <LuEyeClosed size={18} />}
+       </button>
+     </div>
       </div>
 
  <button type="submit" disabled={loading}
