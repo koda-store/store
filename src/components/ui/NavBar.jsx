@@ -13,6 +13,8 @@ export default function Navbar() {
   const { itemsCount } = useCart();
   const wishlist = usewishLists();
   const GOTO = useNavigate();
+  const [user, setUser] = useState(
+  JSON.parse(localStorage.getItem("user")));
 
   const [themes, setThemes] = useState(localStorage.getItem('themes') || 'light');
   useEffect(() => {
@@ -20,6 +22,22 @@ export default function Navbar() {
     document.body.className = themes
   }, [themes])
 
+  function handleLogout() {
+  localStorage.removeItem("dashboard-token");
+  localStorage.removeItem("user");
+  setUser(null);
+  GOTO("/login");}
+
+  useEffect(() => {
+  const updateUser = () => {
+  setUser(JSON.parse(localStorage.getItem("user")));};
+  window.addEventListener("storage", updateUser);
+  updateUser();
+  
+  return () => {
+    window.removeEventListener("storage", updateUser);
+  };
+}, []);
 
   useEffect(() => {
     if (!wishlist.loading) {
@@ -116,14 +134,28 @@ export default function Navbar() {
               )}
             </NavLink>
           </div>
-          <button className="flex items-center gap-2 px-4 py-2 rounded-full bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 hover:bg-gray-100 dark:hover:bg-slate-700 transition-all duration-300">
-            <User size={16} className="text-gray-600 dark:text-gray-300" />
-            <span className="text-sm font-medium text-gray-700 dark:text-white">
-              CUSTOMER
-            </span>
-          </button>
+      <div className="flex items-center gap-3">{user ? ( <>
+      <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-gray-50 dark:bg-slate-800 border">
+      <User size={16} />
+      <span className="text-sm font-medium">
+        {user?.username}
+      </span>
+      </div>
+      <button
+       onClick={handleLogout}
+      className="px-4 py-2 rounded-full bg-red-500 text-white hover:bg-red-600">
+        Logout
+      </button>
+    </>
+  ) : (
+    <button
+    onClick={() => GOTO("/login")}
+    className="px-4 py-2 rounded-full bg-blue-600 text-white hover:bg-blue-700">
+      Login
+    </button>
+  )}
+</div>
         </div>
-
         <button
           className="md:hidden text-gray-700 dark:text-gray-500 cursor-pointer"
           onClick={() => setMenuOpen(!menuOpen)}

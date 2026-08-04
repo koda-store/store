@@ -5,8 +5,8 @@ import { toast } from "react-toastify";
 import { LuEyeClosed } from "react-icons/lu";
 import { LuEye } from "react-icons/lu";
 function Login() {
-  const navigate = useNavigate();
-  const [formData, setFormData] = useState({
+const navigate = useNavigate();
+const [formData, setFormData] = useState({
     email: "",
     password: "",
   });
@@ -26,11 +26,12 @@ function Login() {
     });
 // ///
     localStorage.setItem("dashboard-token", res.data.token);
+    console.log(res.data.user);
 
     if (res.data.user) {
-      localStorage.setItem("user", JSON.stringify(res.data.user));
-    }
- toast.success("Login successful");
+    localStorage.setItem("user", JSON.stringify(res.data.user));}
+    window.dispatchEvent(new Event("storage"));
+    toast.success("Login successful");
     navigate("/profile");
   } catch (error) {
     toast.error(
