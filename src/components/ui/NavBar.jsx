@@ -135,12 +135,13 @@ export default function Navbar() {
             </NavLink>
           </div>
       <div className="flex items-center gap-3">{user ? ( <>
-      <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-gray-50 dark:bg-slate-800 border">
+      <button onClick={() => GOTO('/Profile')} className="flex  items-center gap-2 px-4 py-2 rounded-full bg-gray-50 dark:bg-slate-800 cursor-pointer focus:border">
+
       <User size={16} />
       <span className="text-sm font-medium">
         {user?.username}
       </span>
-      </div>
+      </button>
       <button
        onClick={handleLogout}
       className="px-4 py-2 rounded-full bg-red-500 text-white hover:bg-red-600">
